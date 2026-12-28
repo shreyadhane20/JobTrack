@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4"><div><h2>Dashboard</h2><p class="text-muted mb-0">Your job search at a glance.</p></div><a class="btn btn-primary" href="{{ url_for('application_form') }}">+ Add application</a></div>
+<div class="row g-3 mb-4">
+<div class="col-6 col-lg-3"><div class="stat"><span>Total applications</span><strong>{{ total }}</strong></div></div>
+{% for s in ['Interview','Assessment','Offer','Rejected'] %}<div class="col-6 col-lg-3"><div class="stat"><span>{{ s }}</span><strong>{{ counts[s] }}</strong></div></div>{% endfor %}
+<div class="col-6 col-lg-3"><div class="stat"><span>Emails to review</span><strong>{{ pending }}</strong></div></div></div>
+<div class="card p-3"><div class="d-flex justify-content-between"><h5>Recent applications</h5><a href="{{ url_for('applications') }}">View all</a></div>
+{% if apps %}<div class="table-responsive"><table class="table align-middle"><tr><th>Company</th><th>Role</th><th>Status</th></tr>
+{% for a in apps %}<tr><td>{{ a.company }}</td><td>{{ a.role }}</td><td><span class="badge text-bg-secondary">{{ a.status }}</span></td></tr>{% endfor %}</table></div>{% else %}<p class="text-muted">No applications yet. Add your first one.</p>{% endif %}</div>
+{% endblock %}

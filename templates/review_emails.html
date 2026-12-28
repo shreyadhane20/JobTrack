@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3"><div><h2>Review Gmail updates</h2><p class="text-muted mb-0">Approve or ignore detected job-related messages.</p></div><form method="post" action="{{ url_for('gmail_scan') }}"><button class="btn btn-primary">Scan Gmail</button></form></div>
+{% for e in emails %}<div class="card p-3 mb-3"><div class="d-flex justify-content-between"><div><h5>{{ e.subject }}</h5><p class="text-muted mb-1">{{ e.sender }} · {{ e.received_at }}</p><p>{{ e.snippet }}</p></div><span class="badge text-bg-{{ 'warning' if e.decision=='Pending' else 'success' if e.decision=='Approved' else 'secondary' }}">{{ e.decision }}</span></div>
+<div class="row small mb-2"><div class="col-md-3"><b>Suggested status:</b> {{ e.suggested_status }}</div><div class="col-md-3"><b>Company guess:</b> {{ e.suggested_company or 'Not detected' }}</div><div class="col-md-3"><b>Role guess:</b> {{ e.suggested_role or 'Not detected' }}</div><div class="col-md-3"><b>Interview date:</b> {{ e.suggested_interview_date or 'Not detected' }}</div></div>
+{% if e.decision=='Pending' %}<form method="post" action="{{ url_for('approve_email',email_id=e.id) }}" class="border-top pt-3">
+<div class="row g-2"><div class="col-md-4"><label class="form-label">Match existing application</label><select class="form-select" name="application_id"><option value="">Create new application</option>{% for a in apps %}<option value="{{ a.id }}">{{ a.company }} — {{ a.role }}</option>{% endfor %}</select></div>
+<div class="col-md-2"><label class="form-label">Status</label><select class="form-select" name="status">{% for s in STATUSES %}<option {% if s==e.suggested_status %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></div>
+<div class="col-md-3"><label class="form-label">New company (if creating)</label><input class="form-control" name="new_company" value="{{ e.suggested_company or '' }}"></div>
+<div class="col-md-3"><label class="form-label">New role (if creating)</label><input class="form-control" name="new_role" value="{{ e.suggested_role or '' }}"></div></div>
+<div class="mt-3"><button class="btn btn-success">Approve update</button></form>
+<form class="d-inline" method="post" action="{{ url_for('ignore_email',email_id=e.id) }}"><button class="btn btn-outline-secondary">Ignore</button></form></div>{% endif %}</div>
+{% else %}<div class="card p-4 text-muted">No emails scanned yet. Connect Gmail and click Scan Gmail.</div>{% endfor %}{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}<h2>Gmail integration</h2><div class="card p-4">
+<p>JobTrack requests read-only Gmail access. It searches recent messages that may relate to applications, interviews, assessments and recruiting.</p>
+{% if connected %}<p><span class="badge text-bg-success">Connected</span> Gmail is linked to this JobTrack account.</p>
+<form method="post" action="{{ url_for('gmail_disconnect') }}"><button class="btn btn-outline-danger">Disconnect Gmail</button></form>
+{% else %}<p><span class="badge text-bg-secondary">Not connected</span></p><a class="btn btn-primary" href="{{ url_for('gmail_connect') }}">Connect Gmail with Google</a>{% endif %}
+<hr><h5>How it works</h5><ol><li>Connect Gmail using Google's consent screen.</li><li>Click Scan Gmail to look for relevant messages.</li><li>Review each suggestion. Nothing changes until you approve it.</li></ol>
+<p class="small text-muted mb-0">This app uses Gmail read-only scope. It cannot send, delete or modify your emails.</p></div>{% endblock %}

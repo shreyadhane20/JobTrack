@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}<h2>Interviews</h2>
+<form method="post" class="card p-3 mb-4"><h5>Add interview</h5><div class="row g-2">
+<div class="col-md-4"><label class="form-label">Application</label><select class="form-select" name="application_id"><option value="">Not linked</option>{% for a in apps %}<option value="{{ a.id }}">{{ a.company }} — {{ a.role }}</option>{% endfor %}</select></div>
+<div class="col-md-3"><label class="form-label">Date</label><input class="form-control" type="date" name="interview_date"></div>
+<div class="col-md-2"><label class="form-label">Type</label><input class="form-control" name="interview_type" placeholder="Technical"></div>
+<div class="col-md-3"><label class="form-label">Details</label><input class="form-control" name="details"></div></div><button class="btn btn-primary mt-3">Save interview</button></form>
+<div class="card p-3"><table class="table"><tr><th>Company</th><th>Role</th><th>Date</th><th>Type</th><th>Details</th></tr>{% for i in interviews %}<tr><td>{{ i.company or '—' }}</td><td>{{ i.role or '—' }}</td><td>{{ i.interview_date }}</td><td>{{ i.interview_type }}</td><td>{{ i.details }}</td></tr>{% else %}<tr><td colspan="5">No interviews added.</td></tr>{% endfor %}</table></div>{% endblock %}

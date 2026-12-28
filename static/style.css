@@ -1,0 +1,9 @@
+body { background:#f4f6fb; color:#202638; }
+.navbar-brand { letter-spacing:.3px; }
+.auth-card { max-width:440px; margin:5vh auto; background:white; padding:2rem; border-radius:16px; box-shadow:0 8px 30px #17255412; }
+.card,.stat { border:0; border-radius:14px; box-shadow:0 5px 22px #1725540b; }
+.stat { background:white; padding:1.25rem; height:100%; }
+.stat span { display:block; color:#687386; font-size:.9rem; }
+.stat strong { display:block; font-size:2rem; margin-top:.3rem; }
+.form-card { max-width:850px; }
+.table th { color:#687386; font-weight:600; }
